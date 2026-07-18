@@ -4,7 +4,9 @@ How the three SDKs and the VS Code extension connect to the Kimi CLI runtime.
 
 All packages are thin clients over the external `kimi` CLI (Kimi Code) runtime — the CLI is the execution engine and holds all conversation, tool, skill, and MCP state. No SDK reimplements agent logic.
 
-Two integration styles:
+The CLI exposes several integration surfaces: the SDK wire protocol (`kimi --wire`, used by this repo), an Agent Client Protocol server for editors (`kimi acp`), and a local REST/WebSocket server (`kimi server`). The SDKs use only the wire protocol.
+
+Two integration styles within this repo:
 
 - **Go and Node**: spawn `kimi --wire` as a child subprocess and speak JSON-RPC 2.0, line-delimited, over stdin/stdout pipes (no HTTP or sockets). The wire protocol version is auto-detected from the CLI at startup and features are gated on it.
 - **Python**: no subprocess — imports the `kimi-cli` Python package directly and drives its in-process runtime (`KimiCLI.create`, `CliSession.create`). This is why only Python hard-pins the `kimi-cli` version in `pyproject.toml`.

@@ -28,6 +28,7 @@ Provide thin, language-native SDKs (Go, Node, Python) and a VS Code extension ov
 ## Current state / handoff
 
 - 2026-07-18: Agentic documentation set up — root + per-package CLAUDE.md, cards/, this plan, and project skills under `.claude/skills/`.
+- 2026-07-18: Documented ACP support (kimi CLI 0.27.0 ships `kimi acp`) in cards/acp.md; the SDKs do not wrap ACP.
 
 ## Open questions
 

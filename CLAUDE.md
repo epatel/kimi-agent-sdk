@@ -17,6 +17,7 @@ Load a card when its trigger matches your task; cards are self-contained.
 ### Architecture
 - [architecture](cards/architecture.md) — how SDKs connect to the CLI, repo layout, common streaming/approval flow
 - [wire-protocol](cards/wire-protocol.md) — anything touching JSON-RPC framing, `go/wire/`, `protocol.ts`/`schema.ts`, or wire version gating
+- [acp](cards/acp.md) — Agent Client Protocol support (`kimi acp`), editor integrations, choosing between wire/ACP/server surfaces
 
 ### Domains
 - [go-sdk](cards/go-sdk.md) — working in `go/`: API surface, options, tests, lint
