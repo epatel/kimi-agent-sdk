@@ -3,6 +3,12 @@
 
 ## Unreleased
 
+- API: Add `kimi_agent_sdk.acp` — an Agent Client Protocol (ACP) client that spawns
+  `kimi acp` (kimi CLI >= 0.27.0) as a subprocess and speaks ACP over stdio.
+  Public surface: `AcpClient` / `AcpSession`, typed content blocks and session
+  updates, permission handling (handler callback or yolo/reject defaults), and
+  client-side `fs/read_text_file` / `fs/write_text_file` support.
+
 ## 0.0.6 (2026-05-01)
 
 - Dependencies: Update kimi-cli to version 1.45, kosong to version 0.53

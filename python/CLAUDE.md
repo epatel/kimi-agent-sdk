@@ -2,7 +2,7 @@
 
 Async Python SDK that wraps the `kimi-cli` **library in-process** (no subprocess). Python >= 3.12.
 
-Components: `src/kimi_agent_sdk/` — `_prompt.py`, `_session.py`, `_aggregator.py`, `_approval.py`, `_exception.py`; public surface in `__init__.py`.
+Components: `src/kimi_agent_sdk/` — `_prompt.py`, `_session.py`, `_aggregator.py`, `_approval.py`, `_exception.py`; public surface in `__init__.py`. Subpackage `acp/` is the ACP client (`kimi_agent_sdk.acp`) — it spawns `kimi acp` as a subprocess (the exception to the in-process rule; ACP mandates it) and uses only the stdlib.
 
 Key constraints:
 

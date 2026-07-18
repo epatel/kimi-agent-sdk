@@ -14,6 +14,8 @@ Public API (`src/kimi_agent_sdk/__init__.py`):
 
 Key files: `_prompt.py`, `_session.py`, `_aggregator.py`, `_approval.py`, `_exception.py`, `py.typed`.
 
+ACP client (`src/kimi_agent_sdk/acp/`): the one deliberate exception to the in-process design — `AcpClient.connect()` spawns `kimi acp` (kimi CLI >= 0.27.0) as a subprocess and speaks the Agent Client Protocol over stdio, because ACP mandates the client-spawns-agent model. It depends only on the stdlib (no kimi-cli imports), so the version pin does not apply to it; it targets whatever `kimi` binary is on PATH (override via `command=`). Key files: `acp/_client.py`, `acp/_connection.py` (newline-delimited JSON-RPC 2.0 peer), `acp/_types.py`, `acp/_exception.py`. Note `kimi acp` requires `clientInfo.version` in `initialize`; the client always sends one. See [acp.md](acp.md).
+
 Tooling (`python/Makefile`):
 
 - `make check` — ruff check + format check + pyright **strict** + `ty` (non-blocking).
